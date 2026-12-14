@@ -14,7 +14,7 @@ identity:
   - riscv
   ip_family: vortex
   integration_profile: []
-  maturity: planned
+  maturity: simulated
 contract:
   version: 1
   ctrl:
@@ -146,6 +146,8 @@ tasks:
       ; echo \"+incdir+$V/hw/dpi\"\n    for d in $(find $R -type d | sort); do echo\
       \ \"+incdir+$d\"; echo \"-y $d\"; done\n    echo \"-y $V/hw/syn/libs/no_mem\"\
       ; echo \"+libext+.sv+.v\"; } > $O/vortex.f\ndone'\n"
+  smoke:
+    run: bash htest/smoke.sh
 targets:
   foreign:
     driver: foreign
@@ -165,3 +167,14 @@ sched:
       req_to_rsp: false
       rdy_to_req: false
       rsp_to_req: false
+test:
+  upstream:
+  - name: smoke
+    task: smoke
+    timeout: 300
+    when:
+      xlen: 32
+      numClusters: 1
+      numCores: 1
+      numWarps: 4
+      numThreads: 4
